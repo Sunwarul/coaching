@@ -1,9 +1,8 @@
 <script setup>
-import InputError from '@/Components/InputError.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
-import TextInput from '@/Components/TextInput.vue';
+import InputText from 'primevue/inputtext';
+import Button from 'primevue/button';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
+import Message from 'primevue/message';
 
 defineProps({
     mustVerifyEmail: {
@@ -25,73 +24,68 @@ const form = useForm({
 <template>
     <section>
         <header>
-            <h2 class="text-lg font-medium text-gray-900">
+            <h2 class="text-lg font-medium text-slate-900">
                 Profile Information
             </h2>
 
-            <p class="mt-1 text-sm text-gray-600">
+            <p class="mt-1 text-sm text-slate-600">
                 Update your account's profile information and email address.
             </p>
         </header>
 
-        <form
-            @submit.prevent="form.patch(route('profile.update'))"
-            class="mt-6 space-y-6"
-        >
-            <div>
-                <InputLabel for="name" value="Name" />
-
-                <TextInput
+        <form @submit.prevent="form.patch(route('profile.update'))" class="mt-6 flex flex-col gap-4">
+            <div class="flex flex-col gap-2">
+                <label for="name" class="font-medium text-slate-700 text-sm">Name</label>
+                <InputText
                     id="name"
                     type="text"
-                    class="mt-1 block w-full"
                     v-model="form.name"
+                    class="w-full"
                     required
                     autofocus
                     autocomplete="name"
                 />
-
-                <InputError class="mt-2" :message="form.errors.name" />
+                <small v-if="form.errors.name" class="text-red-500">{{ form.errors.name }}</small>
             </div>
 
-            <div>
-                <InputLabel for="email" value="Email" />
-
-                <TextInput
+            <div class="flex flex-col gap-2">
+                <label for="email" class="font-medium text-slate-700 text-sm">Email</label>
+                <InputText
                     id="email"
                     type="email"
-                    class="mt-1 block w-full"
                     v-model="form.email"
+                    class="w-full"
                     required
                     autocomplete="username"
                 />
-
-                <InputError class="mt-2" :message="form.errors.email" />
+                <small v-if="form.errors.email" class="text-red-500">{{ form.errors.email }}</small>
             </div>
 
             <div v-if="mustVerifyEmail && user.email_verified_at === null">
-                <p class="mt-2 text-sm text-gray-800">
-                    Your email address is unverified.
+                <Message severity="warn" class="mb-2">
+                    <span class="text-sm">Your email address is unverified.</span>
                     <Link
                         :href="route('verification.send')"
                         method="post"
                         as="button"
-                        class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                        class="ml-2 text-sm text-indigo-500 hover:text-indigo-700 underline"
                     >
                         Click here to re-send the verification email.
                     </Link>
-                </p>
+                </Message>
 
-                <div
-                    v-show="status === 'verification-link-sent'"
-                    class="mt-2 text-sm font-medium text-green-600"
-                >
-                    A new verification link has been sent to your email address.
+                <div v-show="status === 'verification-link-sent'" class="mt-2">
+                    <Message severity="success">A new verification link has been sent to your email address.</Message>
                 </div>
             </div>
 
             <div class="flex items-center gap-4">
-                <PrimaryButton :disabled="form.processing">Save</PrimaryButton>
+                <Button
+                    type="submit"
+                    label="Save"
+                    :loading="form.processing"
+                    class="bg-indigo-500 border-indigo-500 hover:bg-indigo-600 hover:border-indigo-600"
+                />
 
                 <Transition
                     enter-active-class="transition ease-in-out"
@@ -99,10 +93,7 @@ const form = useForm({
                     leave-active-class="transition ease-in-out"
                     leave-to-class="opacity-0"
                 >
-                    <p
-                        v-if="form.recentlySuccessful"
-                        class="text-sm text-gray-600"
-                    >
+                    <p v-if="form.recentlySuccessful" class="text-sm text-slate-600">
                         Saved.
                     </p>
                 </Transition>

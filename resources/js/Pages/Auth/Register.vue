@@ -1,10 +1,9 @@
 <script setup>
 import GuestLayout from '@/Layouts/GuestLayout.vue';
-import InputError from '@/Components/InputError.vue';
-import InputLabel from '@/Components/InputLabel.vue';
-import PrimaryButton from '@/Components/PrimaryButton.vue';
-import TextInput from '@/Components/TextInput.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
+import InputText from 'primevue/inputtext';
+import Password from 'primevue/password';
+import Button from 'primevue/button';
 
 const form = useForm({
     name: '',
@@ -24,90 +23,88 @@ const submit = () => {
     <GuestLayout>
         <Head title="Register" />
 
-        <form @submit.prevent="submit">
-            <div>
-                <InputLabel for="name" value="Name" />
-
-                <TextInput
+        <form @submit.prevent="submit" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-2">
+                <label for="name" class="font-medium text-slate-700 text-sm">Name</label>
+                <InputText
                     id="name"
                     type="text"
-                    class="mt-1 block w-full"
                     v-model="form.name"
+                    class="w-full"
+                    placeholder="Enter your name"
                     required
                     autofocus
                     autocomplete="name"
                 />
-
-                <InputError class="mt-2" :message="form.errors.name" />
+                <small v-if="form.errors.name" class="text-red-500">{{ form.errors.name }}</small>
             </div>
 
-            <div class="mt-4">
-                <InputLabel for="email" value="Email" />
-
-                <TextInput
+            <div class="flex flex-col gap-2">
+                <label for="email" class="font-medium text-slate-700 text-sm">Email</label>
+                <InputText
                     id="email"
                     type="email"
-                    class="mt-1 block w-full"
                     v-model="form.email"
+                    class="w-full"
+                    placeholder="Enter your email"
                     required
                     autocomplete="username"
                 />
-
-                <InputError class="mt-2" :message="form.errors.email" />
+                <small v-if="form.errors.email" class="text-red-500">{{ form.errors.email }}</small>
             </div>
 
-            <div class="mt-4">
-                <InputLabel for="password" value="Password" />
-
-                <TextInput
+            <div class="flex flex-col gap-2">
+                <label for="password" class="font-medium text-slate-700 text-sm">Password</label>
+                <Password
                     id="password"
-                    type="password"
-                    class="mt-1 block w-full"
                     v-model="form.password"
+                    class="w-full"
+                    placeholder="Enter password"
                     required
                     autocomplete="new-password"
+                    toggleMask
+                    inputClass="w-full"
                 />
-
-                <InputError class="mt-2" :message="form.errors.password" />
+                <small v-if="form.errors.password" class="text-red-500">{{ form.errors.password }}</small>
             </div>
 
-            <div class="mt-4">
-                <InputLabel
-                    for="password_confirmation"
-                    value="Confirm Password"
-                />
-
-                <TextInput
+            <div class="flex flex-col gap-2">
+                <label for="password_confirmation" class="font-medium text-slate-700 text-sm">Confirm Password</label>
+                <Password
                     id="password_confirmation"
-                    type="password"
-                    class="mt-1 block w-full"
                     v-model="form.password_confirmation"
+                    class="w-full"
+                    placeholder="Confirm password"
                     required
                     autocomplete="new-password"
+                    toggleMask
+                    inputClass="w-full"
+                    :feedback="false"
                 />
-
-                <InputError
-                    class="mt-2"
-                    :message="form.errors.password_confirmation"
-                />
+                <small v-if="form.errors.password_confirmation" class="text-red-500">{{ form.errors.password_confirmation }}</small>
             </div>
 
-            <div class="mt-4 flex items-center justify-end">
+            <div class="flex items-center justify-between mt-2">
                 <Link
                     :href="route('login')"
-                    class="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                    class="text-sm text-slate-600 hover:text-indigo-500"
                 >
                     Already registered?
                 </Link>
 
-                <PrimaryButton
-                    class="ms-4"
-                    :class="{ 'opacity-25': form.processing }"
-                    :disabled="form.processing"
-                >
-                    Register
-                </PrimaryButton>
+                <Button
+                    type="submit"
+                    label="Register"
+                    :loading="form.processing"
+                    class="bg-indigo-500 border-indigo-500 hover:bg-indigo-600 hover:border-indigo-600"
+                />
             </div>
         </form>
     </GuestLayout>
 </template>
+
+<style>
+.p-password-input {
+    width: 100%;
+}
+</style>

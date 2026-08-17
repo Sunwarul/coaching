@@ -27,7 +27,7 @@ class TeacherController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:teachers,email',
+            'email' => 'nullable|email|unique:teachers,email',
             'phone' => 'required|string|unique:teachers,phone',
             'date_of_birth' => 'nullable|date',
             'blood_group' => 'nullable|string|max:5',
@@ -55,7 +55,7 @@ class TeacherController extends Controller
     {
         $validated = $request->validate([
             'name' => 'sometimes|string|max:255',
-            'email' => 'sometimes|email|unique:teachers,email,' . $teacher->id,
+            'email' => 'nullable|email|unique:teachers,email,' . $teacher->id,
             'phone' => 'sometimes|string|unique:teachers,phone,' . $teacher->id,
             'date_of_birth' => 'nullable|date',
             'blood_group' => 'nullable|string|max:5',

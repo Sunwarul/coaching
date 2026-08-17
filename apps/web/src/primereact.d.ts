@@ -1,0 +1,21 @@
+declare module 'primereact' {
+  export const Dropdown: any;
+  export const Calendar: any;
+  export const InputTextarea: any;
+  export const DataTable: any;
+  export const Column: any;
+  export const Button: any;
+  export const Dialog: any;
+  export const InputText: any;
+  export const InputNumber: any;
+  export const Tag: any;
+  export const Menu: any;
+  export const Card: any;
+  export const Chart: any;
+  export const Skeleton: any;
+  export const Password: any;
+  export const Checkbox: any;
+  export const FilterMatchMode: any;
+  export const IconField: any;
+  export const InputIcon: any;
+}

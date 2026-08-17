@@ -15,11 +15,13 @@ class Course extends Model
         'code',
         'description',
         'level',
+        'fee',
         'duration_months',
         'is_active',
     ];
 
     protected $casts = [
+        'fee' => 'decimal:2',
         'is_active' => 'boolean',
     ];
 

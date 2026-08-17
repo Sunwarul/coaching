@@ -19,6 +19,7 @@ class Exam extends Model
         'start_time',
         'end_time',
         'total_mark',
+        'passing_mark',
         'description',
         'is_active',
     ];
@@ -38,5 +39,11 @@ class Exam extends Model
     public function marks(): HasMany
     {
         return $this->hasMany(Mark::class);
+    }
+
+    public function students()
+    {
+        return $this->hasManyThrough(\App\Models\Student::class, \App\Models\Enrollment::class, 'batch_id', 'id', 'batch_id', 'student_id')
+            ->distinct();
     }
 }

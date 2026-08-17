@@ -10,6 +10,7 @@ class Setting extends Model
         'key',
         'value',
         'description',
+        'section',
     ];
 
     public static function get($key, $default = null)
@@ -24,5 +25,10 @@ class Setting extends Model
             ['key' => $key],
             ['value' => $value, 'description' => $description]
         );
+    }
+
+    public static function getSettings(): array
+    {
+        return self::all()->pluck('value', 'key')->toArray();
     }
 }

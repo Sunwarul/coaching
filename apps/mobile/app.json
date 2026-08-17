@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Coaching Center",
+    "slug": "coaching-center-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#3b82f6"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.coaching.center"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#3b82f6"
+      },
+      "package": "com.coaching.center"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

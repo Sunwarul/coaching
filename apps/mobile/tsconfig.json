@@ -1,0 +1,13 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@coaching/api": ["../../packages/api/src"],
+      "@coaching/types": ["../../packages/types/src"],
+      "@coaching/hooks": ["../../packages/hooks/src"],
+      "@coaching/utils": ["../../packages/utils/src"],
+      "@coaching/stores": ["../../packages/stores/src"]
+    }
+  }
+}

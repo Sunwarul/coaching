@@ -32,11 +32,12 @@ class ExamController extends Controller
         $validated = $request->validate([
             'batch_id' => 'required|exists:batches,id',
             'title' => 'required|string|max:255',
-            'type' => 'required|in:weekly,monthly,model_test,final,quiz',
+            'type' => 'nullable|in:weekly,monthly,model_test,final,quiz',
             'exam_date' => 'required|date',
             'start_time' => 'nullable',
             'end_time' => 'nullable',
             'total_mark' => 'nullable|integer|min:1',
+            'passing_mark' => 'nullable|integer|min:0',
             'description' => 'nullable|string',
         ]);
 
@@ -55,11 +56,12 @@ class ExamController extends Controller
         $validated = $request->validate([
             'batch_id' => 'sometimes|exists:batches,id',
             'title' => 'sometimes|string|max:255',
-            'type' => 'sometimes|in:weekly,monthly,model_test,final,quiz',
+            'type' => 'nullable|in:weekly,monthly,model_test,final,quiz',
             'exam_date' => 'sometimes|date',
             'start_time' => 'nullable',
             'end_time' => 'nullable',
             'total_mark' => 'nullable|integer|min:1',
+            'passing_mark' => 'nullable|integer|min:0',
             'description' => 'nullable|string',
             'is_active' => 'sometimes|boolean',
         ]);
@@ -78,8 +80,43 @@ class ExamController extends Controller
 
     public function students(Exam $exam)
     {
-        $students = $exam->batch->enrollments()->with('student')->get();
-        
-        return response()->json($students);
+        $enrollments = $exam->batch->enrollments()->with('student')->get();
+
+        return response()->json($enrollments->map(fn($e) => $e->student));
+    }
+
+    public function rankList(Exam $exam)
+    {
+        $exam->load('marks.student', 'marks.subject');
+
+        $ranked = $exam->marks
+            ->map(fn($mark) => [
+                'rank' => 0,
+                'student_id' => $mark->student_id,
+                'student_name' => $mark->student?->name ?? 'Unknown',
+                'student_phone' => $mark->student?->phone ?? '',
+                'student_id_number' => $mark->student?->student_id ?? '',
+                'obtained_mark' => $mark->obtained_mark,
+                'total_mark' => $mark->total_mark,
+                'percentage' => $mark->total_mark > 0 ? round(($mark->obtained_mark / $mark->total_mark) * 100, 1) : 0,
+                'grade' => $mark->grade ?? $this->calcGrade($mark->obtained_mark, $mark->total_mark),
+            ])
+            ->sortByDesc('percentage')
+            ->values()
+            ->each(function ($item, $idx) { $item->rank = $idx + 1; });
+
+        return response()->json($ranked);
+    }
+
+    private function calcGrade(float $obtained, float $total): string
+    {
+        if ($total <= 0) return 'N/A';
+        $pct = ($obtained / $total) * 100;
+        if ($pct >= 80) return 'A+';
+        if ($pct >= 70) return 'A';
+        if ($pct >= 60) return 'B';
+        if ($pct >= 50) return 'C';
+        if ($pct >= 40) return 'D';
+        return 'F';
     }
 }

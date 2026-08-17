@@ -29,7 +29,8 @@ class CourseController extends Controller
             'name' => 'required|string|max:255',
             'code' => 'required|string|unique:courses,code',
             'description' => 'nullable|string',
-            'level' => 'required|in:SSC,HSC,University,Job,Language,Other',
+            'level' => 'nullable|in:SSC,HSC,University,Job,Language,Other',
+            'fee' => 'nullable|numeric|min:0',
             'duration_months' => 'nullable|integer',
         ]);
 
@@ -49,7 +50,8 @@ class CourseController extends Controller
             'name' => 'sometimes|string|max:255',
             'code' => 'sometimes|string|unique:courses,code,' . $course->id,
             'description' => 'nullable|string',
-            'level' => 'sometimes|in:SSC,HSC,University,Job,Language,Other',
+            'level' => 'nullable|in:SSC,HSC,University,Job,Language,Other',
+            'fee' => 'nullable|numeric|min:0',
             'duration_months' => 'nullable|integer',
             'is_active' => 'sometimes|boolean',
         ]);

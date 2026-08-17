@@ -1,0 +1,15 @@
+{
+  "name": "@coaching/shared",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@coaching/types": "*",
+    "axios": "^1.7.0",
+    "zustand": "^5.0.0"
+  }
+}

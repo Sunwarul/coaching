@@ -25,16 +25,20 @@ class SubjectController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
+        $data = $request->validate([
             'course_id' => 'required|exists:courses,id',
             'name' => 'required|string|max:255',
-            'subject_code' => 'nullable|string',
-            'full_mark' => 'nullable|integer|min:1',
-            'pass_mark' => 'nullable|integer|min:1',
-            'credit_hour' => 'nullable|integer|min:0',
+            'code' => 'nullable|string|max:50',
+            'credit_hours' => 'nullable|integer|min:0',
         ]);
+        $data['subject_code'] = $data['code'];
+        unset($data['code']);
+        if (isset($data['credit_hours'])) {
+            $data['credit_hour'] = $data['credit_hours'];
+            unset($data['credit_hours']);
+        }
 
-        $subject = Subject::create($validated);
+        $subject = Subject::create($data);
 
         return response()->json(['subject' => $subject->load('course'), 'message' => 'Subject created successfully'], 201);
     }
@@ -46,17 +50,23 @@ class SubjectController extends Controller
 
     public function update(Request $request, Subject $subject)
     {
-        $validated = $request->validate([
+        $data = $request->validate([
             'course_id' => 'sometimes|exists:courses,id',
             'name' => 'sometimes|string|max:255',
-            'subject_code' => 'nullable|string',
-            'full_mark' => 'nullable|integer|min:1',
-            'pass_mark' => 'nullable|integer|min:1',
-            'credit_hour' => 'nullable|integer|min:0',
+            'code' => 'nullable|string|max:50',
+            'credit_hours' => 'nullable|integer|min:0',
             'is_active' => 'sometimes|boolean',
         ]);
+        if (isset($data['code'])) {
+            $data['subject_code'] = $data['code'];
+            unset($data['code']);
+        }
+        if (isset($data['credit_hours'])) {
+            $data['credit_hour'] = $data['credit_hours'];
+            unset($data['credit_hours']);
+        }
 
-        $subject->update($validated);
+        $subject->update($data);
 
         return response()->json(['subject' => $subject->fresh()->load('course'), 'message' => 'Subject updated successfully']);
     }

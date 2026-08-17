@@ -6,33 +6,26 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Laravel\Sanctum\HasApiTokens;
+use App\Traits\Auditable;
 
 class Student extends Model
 {
-    use HasFactory;
+    use HasFactory, HasApiTokens, Auditable;
 
-    protected $fillable = [
-        'student_id',
-        'name',
-        'photo',
-        'email',
-        'phone',
-        'date_of_birth',
-        'blood_group',
-        'gender',
-        'religion',
-        'institution',
-        'guardian_name',
-        'guardian_phone',
-        'guardian_relation',
-        'address',
-        'qr_code',
-        'status',
-    ];
+    protected $hidden = ['password'];
 
     protected $casts = [
         'date_of_birth' => 'date',
         'status' => 'string',
+    ];
+
+    protected $fillable = [
+        'student_id', 'name', 'photo', 'email', 'phone',
+        'date_of_birth', 'blood_group', 'gender', 'religion', 'institution',
+        'guardian_name', 'guardian_phone', 'guardian_relation',
+        'guardian_email', 'guardian_photo',
+        'address', 'qr_code', 'status',
     ];
 
     protected static function boot()
@@ -86,6 +79,16 @@ class Student extends Model
     public function marks(): HasMany
     {
         return $this->hasMany(Mark::class);
+    }
+
+    public function guardianContacts(): HasMany
+    {
+        return $this->hasMany(GuardianContact::class);
+    }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(StudentDocument::class);
     }
 
     public function smsLogs(): HasMany
